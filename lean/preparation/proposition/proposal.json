@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $k$, do there exist order-$3$ orthogonality factors $A_0,\\ldots,A_{k-1}$",
+      "id": "positive-length-family",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → ∃ (A : Fin k → Matrix (Fin 3) (Fin 3) ℤ) (gamma : Fin k → ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By Definition 2.1, an order-$3$ orthogonality factor is a matrix $A\\in\\mathbb{Z}^{3\\times3}$ satisfying $AA^{\\mathsf T}=\\gamma I_3$ for some nonzero integer $\\gamma$. Each factor has its own constant $\\gamma_i$.",
+      "id": "integer-orthogonality-factors",
+      "lean_fragment": "(∀ i, gamma i ≠ 0 ∧ A i * (A i)ᵀ = gamma i • (1 : Matrix (Fin 3) (Fin 3) ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the $9^k$ products obtained by choosing one entry from each factor, squaring each chosen entry, and multiplying the squares are pairwise distinct? Equivalently, the following map must be injective.\n\n$$\np \\longmapsto \\prod_{i=0}^{k-1}(A_i)_{p(i)_1,p(i)_2}^{\\,2},\n\\qquad p\\colon \\{0,\\ldots,k-1\\}\\longrightarrow \\{0,1,2\\}^2.\n$$",
+      "id": "distinct-indexed-products",
+      "lean_fragment": "Function.Injective (fun p : Fin k → Fin 3 × Fin 3 => ∏ i, (A i (p i).1 (p i).2) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-549fbe1a31aabcb1c5a137dfc3f66ec9dfedc037",
+  "reading": {
+    "en": {
+      "contribution": "The target records Mehat’s question as existence of a tuple for every positive length, with injectivity of the product of squared entries on all indexed choices.",
+      "credit": "Sanjit Singh Mehat posed Problem 9.2 in arXiv:2609.05530v1 and reported finite cases. TrureTuring contributors provide the full positive answer in the separately cited fixed Lean theorem.",
+      "motivation": "Product separation is the arithmetic condition that ensures distinct entry squares in the reindexed tensor product in Proposition 6.1.",
+      "statement": "For every positive integer $k$, do there exist order-$3$ orthogonality factors $A_0,\\ldots,A_{k-1}$ such that the $9^k$ products obtained by choosing one entry from each factor, squaring each chosen entry, and multiplying the squares are pairwise distinct? Equivalently, the following map must be injective.\n\n$$\np \\longmapsto \\prod_{i=0}^{k-1}(A_i)_{p(i)_1,p(i)_2}^{\\,2},\n\\qquad p\\colon \\{0,\\ldots,k-1\\}\\longrightarrow \\{0,1,2\\}^2.\n$$",
+      "title": "Mehat’s Problem 9.2 on distinct products from integer orthogonality factors"
+    },
+    "zh": {
+      "contribution": "冻结命题将原题写成对每个正整数长度都存在整数正交因子族，并要求全部有序行列位置选择对应的平方乘积构成单射。",
+      "credit": "Sanjit Singh Mehat 在 arXiv:2609.05530v1 提出问题 9.2 并报告有限情形。TrureTuring 团队在所引固定 Lean 提交中给出全称命题的肯定解答。",
+      "motivation": "命题 6.1 将重索引张量积的元素平方互异性归结为各因子的元素平方乘积互异。",
+      "statement": "对每个正整数 $k$，是否都存在三阶正交因子 $A_0,\\ldots,A_{k-1}$，使得从每个因子中各选一个矩阵元素，再将所选元素的平方相乘，所得的 $9^k$ 个乘积两两不同？等价地，要求下列映射为单射。\n\n$$\np \\longmapsto \\prod_{i=0}^{k-1}(A_i)_{p(i)_1,p(i)_2}^{\\,2},\n\\qquad p\\colon \\{0,\\ldots,k-1\\}\\longrightarrow \\{0,1,2\\}^2.\n$$",
+      "title": "Mehat 关于整数正交因子元素平方乘积互异的问题 9.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072449-552A-MehatProblem92OrthogonalityProducts",
+  "review_scope": {
+    "boundary_cases": "The target includes one factor, for which there are nine choices and injectivity asks for distinct entry squares. It uses the positive-length convention for the source’s tuple.",
+    "correspondence": {
+      "conclusion": "For each positive length a single tuple of witnesses must satisfy all factor equations and give an injective map from position choices to integer square products.",
+      "correspondence": "The source indices 1 through k are relabeled 0 through k minus 1. Lean uses Fin k and Fin 3 × Fin 3, and the two projections recover the row and column of each chosen entry.",
+      "definitions": "Definition 2.1, p. 3 supplies integer matrices satisfying the transpose equation with nonzero constants. Proposition 6.1, p. 11 identifies products indexed by all ordered row–column choices.",
+      "hypotheses": "The length is positive. Each factor has integer entries, order three, and its own nonzero integer scalar in the orthogonality equation.",
+      "reviewer": "site-review-tdhMic74nngYe08Ka1q9552QxOD-rX2Q4B_5Jj3yJg4",
+      "scope": "The frozen proposition records the affirmative assertion of Problem 9.2. The paper describes a further implication to Problem 9.1 via Theorem 5.3 and Proposition 6.1. The recorded theorem concludes the factor-existence assertion.",
+      "source_statement": "Mehat’s arXiv:2609.05530v1, §9, Problem 9.2, p. 14 asks whether every positive length admits order-three orthogonality factors whose indexed entry-square products are pairwise distinct."
+    },
+    "dependencies": "The target imports Mathlib and uses integer matrix operations, finite products and injectivity. The separate proof submission references the fixed TrureTuring declaration.",
+    "domains": "The length ranges over positive naturals. Matrix entries and scalars lie in the integers. For each factor, the chosen row and column range independently over the three position labels.",
+    "nonvacuity": "At each positive length the hypothesis on k is true and the choice domain has size 9^k. The source gives actual factor examples in Example 2.3 and verified product-separated tuples in §7.",
+    "preparer": "site-publication-549fbe1a31aabcb1c5a137dfc3f66ec9dfedc037",
+    "reviewer": "site-review-tdhMic74nngYe08Ka1q9552QxOD-rX2Q4B_5Jj3yJg4",
+    "source_sha256": "a5747e3113130eaff6fa5d90e9ab5303933130500fa9f801d5858a2063aa1a40",
+    "target_digest": "a0838b67feeb96b3fc669dbcd0a6ee42c24b20acc4a9ce992697f30ab629f403"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sanjit Singh Mehat"
+    ],
+    "locator": "arXiv:2609.05530v1, §9, Problem 9.2, printed and PDF p. 14 (HTML anchor S9.Thmtheorem2).",
+    "path": "README.md",
+    "prior_credit": "Sanjit Singh Mehat posed Problem 9.2 and reported the cases k ≤ 7 in the cited version. TrureTuring contributors proved the full assertion for every positive k in D5.S3.Arith.Mehat.OrthogonalityProducts.problem92 at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "549fbe1a31aabcb1c5a137dfc3f66ec9dfedc037",
+    "sha256": "a5747e3113130eaff6fa5d90e9ab5303933130500fa9f801d5858a2063aa1a40"
+  },
+  "source_digest": "a5747e3113130eaff6fa5d90e9ab5303933130500fa9f801d5858a2063aa1a40",
+  "sources": {
+    "README.md": {
+      "sha256": "a5747e3113130eaff6fa5d90e9ab5303933130500fa9f801d5858a2063aa1a40"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → ∃ (A : Fin k → Matrix (Fin 3) (Fin 3) ℤ) (gamma : Fin k → ℤ),\n    (∀ i, gamma i ≠ 0 ∧ A i * (A i)ᵀ = gamma i • (1 : Matrix (Fin 3) (Fin 3) ℤ)) ∧\n    Function.Injective (fun p : Fin k → Fin 3 × Fin 3 => ∏ i, (A i (p i).1 (p i).2) ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "a0838b67feeb96b3fc669dbcd0a6ee42c24b20acc4a9ce992697f30ab629f403"
+  },
+  "target_id": "proposition"
+}
