@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072449-552A-MehatProblem92OrthogonalityProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $k$, do there exist order-$3$ orthogonality factors $A_0,\\ldots,A_{k-1}$ such that the $9^k$ products obtained by choosing one entry from each factor, squaring each chosen entry, and multiplying the squares are pairwise distinct? Equivalently, the following map must be injective.\n\n$$\np \\longmapsto \\prod_{i=0}^{k-1}(A_i)_{p(i)_1,p(i)_2}^{\\,2},\n\\qquad p\\colon \\{0,\\ldots,k-1\\}\\longrightarrow \\{0,1,2\\}^2.\n$$",
+          "title": "Mehat’s Problem 9.2 on distinct products from integer orthogonality factors",
+          "value": "The product-separation condition in Proposition 6.1 ensures that the squared entries of each reindexed tensor product are pairwise distinct."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，是否都存在三阶正交因子 $A_0,\\ldots,A_{k-1}$，使得从每个因子中各选一个矩阵元素，再将所选元素的平方相乘，所得的 $9^k$ 个乘积两两不同？等价地，要求下列映射为单射。\n\n$$\np \\longmapsto \\prod_{i=0}^{k-1}(A_i)_{p(i)_1,p(i)_2}^{\\,2},\n\\qquad p\\colon \\{0,\\ldots,k-1\\}\\longrightarrow \\{0,1,2\\}^2.\n$$",
+          "title": "Mehat 关于整数正交因子元素平方乘积互异的问题 9.2",
+          "value": "按命题 6.1，乘积两两不同这一条件保证重索引后的张量积矩阵各元素的平方两两不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sanjit Singh Mehat"
+        ],
+        "locator": "arXiv:2609.05530v1, §9, Problem 9.2, printed and PDF p. 14 (HTML anchor S9.Thmtheorem2).",
+        "path": "README.md",
+        "prior_credit": "Sanjit Singh Mehat posed Problem 9.2 and reported the cases k ≤ 7 in the cited version. TrureTuring contributors proved the full assertion for every positive k in D5.S3.Arith.Mehat.OrthogonalityProducts.problem92 at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "549fbe1a31aabcb1c5a137dfc3f66ec9dfedc037",
+        "sha256": "a5747e3113130eaff6fa5d90e9ab5303933130500fa9f801d5858a2063aa1a40"
+      },
+      "state": "preparing",
+      "target_digest": "a0838b67feeb96b3fc669dbcd0a6ee42c24b20acc4a9ce992697f30ab629f403"
+    }
+  }
 }
