@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one is included and asks for a single factor. Length zero is outside the positive family, and its empty product has a singleton choice domain.",
+      "clause": "positive-length-family",
+      "conclusion": "For every allowed length the target asserts existence of one family satisfying both the per-factor equations and the distinct-product condition.",
+      "definitions": "Fin k models the k positions of the factor tuple using indices from 0 through k minus 1. Fin 3 gives the three labels in each matrix coordinate.",
+      "dependencies": "The binder uses natural numbers, finite indices and integer matrices from Mathlib. It expresses the family directly without an upstream problem definition.",
+      "hypotheses": "The sole premise on the length is 1 ≤ k. The order and orthogonality requirements constrain the witnesses inside the existential quantifier.",
+      "nonvacuity": "The guard holds at k = 1 and at every larger natural number. At the first allowed length the product condition already compares nine different positions.",
+      "quantifiers": "The question universally binds the positive length and then existentially chooses a whole tuple of factors and their constants for that length.",
+      "scope_and_credit": "Problem 9.2 is Mehat’s question about finite tuples of arbitrary positive length. TrureTuring’s later theorem supplies the affirmative existence result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar zero is excluded. A diagonal entry of AAᵀ is a sum of integer squares, so for a witness the nonzero constant is automatically positive.",
+      "clause": "integer-orthogonality-factors",
+      "conclusion": "Every chosen matrix has the required scalar Gram matrix. These equations form one conjunct of the joint existence assertion alongside product injectivity.",
+      "definitions": "Matrix indices are Fin 3 on both axes. Matrix multiplication by the transpose on the right forms AAᵀ, and scalar multiplication of the identity forms γI₃.",
+      "dependencies": "The Lean fragment uses Mathlib matrix multiplication, transpose, identity and the integer action on integer matrices. Definition 2.1 supplies the mathematical meaning.",
+      "hypotheses": "Definition 2.1 requires integer entries and one nonzero integer constant for each factor. The target requires gamma i ≠ 0 at every factor index.",
+      "nonvacuity": "An order-three identity matrix with constant one satisfies the factor equations. Product injectivity remains a separate constraint on the family.",
+      "quantifiers": "After choosing the integer matrix and scalar families, the target requires the same defining conditions at every index i in Fin k.",
+      "scope_and_credit": "Mehat’s Definition 2.1 defines orthogonality factors. The two extra Euler diagonal conditions belong to the distinct notion of an Euler magic matrix from Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one injectivity is precisely distinctness of the nine entry squares. Opposite-signed entries of equal magnitude give equal squares and therefore a collision at fixed other indices.",
+      "clause": "distinct-indexed-products",
+      "conclusion": "Exactly 9 choices per factor give 9^k indexed products, and distinct choices must yield distinct values. This is the affirmative body of Problem 9.2.",
+      "definitions": "Each choice function selects an ordered row and column in every factor. The finite product multiplies the squares of the resulting integer entries.",
+      "dependencies": "Proposition 6.1 and Remark 6.2 supply the indexed-product interpretation, while Mathlib’s finite product and Function.Injective express that condition directly.",
+      "hypotheses": "The product condition applies to the same tuple as the orthogonality conjunct and ranges over all nine row–column choices independently in each factor.",
+      "nonvacuity": "For positive k the choice domain has at least nine members. Even an orthogonality factor such as the identity has repeated entry squares, so the conclusion adds a substantive requirement.",
+      "quantifiers": "Injectivity compares every pair of full choice functions on Fin k. Equal product values force equality of the choice functions at all factor positions.",
+      "scope_and_credit": "The target is the arithmetic factor-existence question 9.2. Mehat gives the reindexing relation to 9.1, and the fixed TrureTuring theorem proves the precise factor assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d696c5ede1e0793d953893f507f7ab7ca92b1e486272300062331c992681000",
+  "repository": "lean4human/L4H-20261210-072449-552A-MehatProblem92OrthogonalityProducts",
+  "reviewer_operation": "site-review-tdhMic74nngYe08Ka1q9552QxOD-rX2Q4B_5Jj3yJg4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 9.2 asks for each positive length for a family of order-three orthogonality factors with all indexed entry-square products distinct. Definition 2.1 supplies integer matrices, one nonzero constant per factor, and the equation with the transpose on the right. Proposition 6.1 and Remark 6.2 identify distinctness with injectivity on the full Cartesian product of ordered positions, whose cardinality is 9^k. The three anchored clauses cover the complete existential assertion, the factor constraints, and the product condition. The paper records finite cases and addresses other questions separately. The fixed TrureTuring declaration proves the same complete affirmative proposition.",
+  "source_digest": "a5747e3113130eaff6fa5d90e9ab5303933130500fa9f801d5858a2063aa1a40",
+  "target_id": "proposition"
+}

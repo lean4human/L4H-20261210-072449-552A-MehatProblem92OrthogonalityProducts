@@ -24,6 +24,30 @@
           "value": "按命题 6.1，乘积两两不同这一条件保证重索引后的张量积矩阵各元素的平方两两不同。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes one factor, for which there are nine choices and injectivity asks for distinct entry squares. It uses the positive-length convention for the source’s tuple.",
+        "correspondence": {
+          "conclusion": "For each positive length a single tuple of witnesses must satisfy all factor equations and give an injective map from position choices to integer square products.",
+          "correspondence": "The source indices 1 through k are relabeled 0 through k minus 1. Lean uses Fin k and Fin 3 × Fin 3, and the two projections recover the row and column of each chosen entry.",
+          "definitions": "Definition 2.1, p. 3 supplies integer matrices satisfying the transpose equation with nonzero constants. Proposition 6.1, p. 11 identifies products indexed by all ordered row–column choices.",
+          "hypotheses": "The length is positive. Each factor has integer entries, order three, and its own nonzero integer scalar in the orthogonality equation.",
+          "reviewer": "site-review-tdhMic74nngYe08Ka1q9552QxOD-rX2Q4B_5Jj3yJg4",
+          "scope": "The frozen proposition records the affirmative assertion of Problem 9.2. The paper describes a further implication to Problem 9.1 via Theorem 5.3 and Proposition 6.1. The recorded theorem concludes the factor-existence assertion.",
+          "source_statement": "Mehat’s arXiv:2609.05530v1, §9, Problem 9.2, p. 14 asks whether every positive length admits order-three orthogonality factors whose indexed entry-square products are pairwise distinct."
+        },
+        "dependencies": "The target imports Mathlib and uses integer matrix operations, finite products and injectivity. The separate proof submission references the fixed TrureTuring declaration.",
+        "domains": "The length ranges over positive naturals. Matrix entries and scalars lie in the integers. For each factor, the chosen row and column range independently over the three position labels.",
+        "evidence": {
+          "audit_sha256": "6f910c3281bb2db81629bd733896f327b8adc6bc082ab20d96292692fa81224e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d696c5ede1e0793d953893f507f7ab7ca92b1e486272300062331c992681000"
+        },
+        "nonvacuity": "At each positive length the hypothesis on k is true and the choice domain has size 9^k. The source gives actual factor examples in Example 2.3 and verified product-separated tuples in §7.",
+        "preparer": "site-publication-549fbe1a31aabcb1c5a137dfc3f66ec9dfedc037",
+        "reviewer": "site-review-tdhMic74nngYe08Ka1q9552QxOD-rX2Q4B_5Jj3yJg4",
+        "source_sha256": "a5747e3113130eaff6fa5d90e9ab5303933130500fa9f801d5858a2063aa1a40",
+        "target_digest": "a0838b67feeb96b3fc669dbcd0a6ee42c24b20acc4a9ce992697f30ab629f403"
+      },
       "source": {
         "authors": [
           "Sanjit Singh Mehat"
@@ -34,7 +58,7 @@
         "revision": "549fbe1a31aabcb1c5a137dfc3f66ec9dfedc037",
         "sha256": "a5747e3113130eaff6fa5d90e9ab5303933130500fa9f801d5858a2063aa1a40"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a0838b67feeb96b3fc669dbcd0a6ee42c24b20acc4a9ce992697f30ab629f403"
     }
   }
